@@ -27,9 +27,11 @@ There are 10 stocks, each with an initial price of \$100. Every week, each stock
 Stock outcomes are independent across stocks and weeks, giving $2^{10}=1,024$ possible joint market outcomes per week.
 The portfolio menu has 10 actions. Each action invests \$20 in one stock; any remaining cash earns zero return. All 10 actions are feasible at every continuing wealth state, giving 70 feasible state-action pairs.
 The one-period reward is based on unprojected post-trade wealth $Y$, using
+
 $$
 U_\alpha(Y)=1-\exp(-\alpha Y).
 $$
+
 For a continuing state, wealth is projected downward onto the grid before the next decision. Episodes end when wealth exits through the Low or High boundary, and the exit-trade reward is included.
 The High boundary is reachable with positive probability: starting from $x_0=26$, investing in Stock 10 for four consecutive up weeks increases wealth by \$2 each week and reaches $H=34$. This sequence has probability $0.70^4=0.2401$.
 The portfolio menu includes a risk-return trade-off. For example, investing \$20 in Stock 4 gives an expected weekly dollar gain of \$0.20 with variance 2.16; investing in Stock 2 gives an expected gain of -\$0.10 with variance 1.89.
@@ -84,13 +86,12 @@ python Value_Iteration.py --output-dir results
 python Policy_Iteration.py --output-dir results
 python Monte_Carlo_Method.py
 ```
-
-# Optional pilot diagnostic
+Optional pilot diagnostic
 ```bash
 python pilot_episode.py --episodes 1000 --output-dir results
 ```
 
-The main output files are:
+## The main output files are:
 | Task | Generated outputs |
 |---|---|
 | Task 1 | `results/figure1_value_iteration.png`, `results/task1_value_iteration_history.csv`, `results/task1_value_iteration_summary.json` |
@@ -105,9 +106,11 @@ Value Iteration is initialized with $v_0=0$ and stops when the maximum change be
 
 ### Task 2 — Policy Iteration
 The initial policy invests \$20 in Stock 1 at every continuing wealth state. Policy evaluation uses a direct solution of
+
 $$
 (I-\gamma P_\pi)v_\pi=r_\pi
 $$
+
 with a residual tolerance of $10^{-10}$. During policy improvement, a tie within $10^{-12}$ retains the incumbent action.
 
 ### Task 3 — First-visit Monte Carlo Control
@@ -149,7 +152,7 @@ The gaps generally decrease as training progresses, though not monotonically. Th
 | Final policy | Greedy portfolio at $x_0$ | Low exit fraction | High exit fraction | Mean weeks to exit |
 |---|---|---:|---:|---:|
 | Exploring Starts, greedy policy | Stock 10 | 0.2915 | 0.7085 | 66.43 |
-| On-policy,$\varepsilon=0.05$, exploration retained | Stock 7 | 0.5610 | 0.4390 | 69.37 |
+| On-policy, $\varepsilon=0.05$, exploration retained | Stock 7 | 0.5610 | 0.4390 | 69.37 |
 Stock 10 has an up probability of 0.70, compared with 0.55 for Stock 7. This is consistent with the higher High-exit fraction for the Exploring-Starts policy. The on-policy outcomes also reflect its retained exploration and actions at other wealth states.
 
 # Reproducing all results
