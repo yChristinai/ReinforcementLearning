@@ -1,0 +1,33 @@
+{
+  "pilot_episodes_per_policy": 1000,
+  "start_wealth": 26,
+  "safety_limit": 100000,
+  "results": [
+    {
+      "policy": "always_stock_1",
+      "action_index_zero_based": 0,
+      "portfolio_name": "$20 in Stock 1",
+      "seed": 3672608,
+      "episodes": 1000,
+      "mean_weeks_to_exit": 7.872,
+      "median_weeks_to_exit": 6.0,
+      "p95_weeks_to_exit": 16.0,
+      "max_weeks_to_exit": 30,
+      "low_exit_fraction": 0.988,
+      "high_exit_fraction": 0.012
+    },
+    {
+      "policy": "always_stock_10",
+      "action_index_zero_based": 9,
+      "portfolio_name": "$20 in Stock 10",
+      "seed": 6726083,
+      "episodes": 1000,
+      "mean_weeks_to_exit": 9.26,
+      "median_weeks_to_exit": 8.0,
+      "p95_weeks_to_exit": 22.0,
+      "max_weeks_to_exit": 44,
+      "low_exit_fraction": 0.026,
+      "high_exit_fraction": 0.974
+    }
+  ]
+}

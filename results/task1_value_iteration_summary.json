@@ -1,0 +1,64 @@
+{
+  "task": "Task 1: Value iteration",
+  "converged": true,
+  "sweeps": 360,
+  "tolerance": 1e-10,
+  "final_max_value_change": 9.979572723750607e-11,
+  "gamma": 0.95,
+  "initial_wealth_x0": 26,
+  "final_value_at_x0": 9.407461311542967,
+  "greedy_action_at_x0": {
+    "index_zero_based": 9,
+    "name": "$20 in Stock 10",
+    "investment_vector_dollars": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20.0
+    ],
+    "cost_dollars": 20.0,
+    "action_value": 9.407461311629731
+  },
+  "tie_tolerance": 1e-12,
+  "final_values_by_wealth": [
+    {
+      "wealth": 20.0,
+      "value": 5.97831027364516
+    },
+    {
+      "wealth": 22.0,
+      "value": 8.285359157079023
+    },
+    {
+      "wealth": 24.0,
+      "value": 9.14593210321875
+    },
+    {
+      "wealth": 26.0,
+      "value": 9.407461311542967
+    },
+    {
+      "wealth": 28.0,
+      "value": 9.390643600654217
+    },
+    {
+      "wealth": 30.0,
+      "value": 8.939424761580876
+    },
+    {
+      "wealth": 32.0,
+      "value": 6.9832761247379995
+    }
+  ],
+  "outputs": {
+    "figure": "figure1_value_iteration.png",
+    "history_csv": "task1_value_iteration_history.csv",
+    "summary_json": "task1_value_iteration_summary.json"
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "v_star_benchmark": 9.407461313026642,
+  "training_results": {
+    "exploring_starts": {
+      "info": {
+        "id": "exploring_starts",
+        "label": "Exploring Starts (greedy eval)",
+        "mode": "exploring_starts",
+        "seed": 8367260,
+        "epsilon": null,
+        "color": "tab:blue"
+      },
+      "checkpoints": [
+        {
+          "episode": 1,
+          "v_eval": 3.6062369044815767,
+          "gap": 5.801224408545066,
+          "greedy_action_at_x0": 0,
+          "greedy_action_name": "$20 in Stock 1"
+        },
+        {
+          "episode": 100,
+          "v_eval": 6.691746412398533,
+          "gap": 2.715714900628109,
+          "greedy_action_at_x0": 6,
+          "greedy_action_name": "$20 in Stock 7"
+        },
+        {
+          "episode": 500,
+          "v_eval": 7.721821641500646,
+          "gap": 1.6856396715259967,
+          "greedy_action_at_x0": 9,
+          "greedy_action_name": "$20 in Stock 10"
+        },
+        {
+          "episode": 1000,
+          "v_eval": 8.308012047899485,
+          "gap": 1.0994492651271575,
+          "greedy_action_at_x0": 9,
+          "greedy_action_name": "$20 in Stock 10"
+        },
+        {
+          "episode": 2500,
+          "v_eval": 8.74615172251989,
+          "gap": 0.6613095905067521,
+          "greedy_action_at_x0": 9,
+          "greedy_action_name": "$20 in Stock 10"
+        },
+        {
+          "episode": 5000,
+          "v_eval": 8.74615172251989,
+          "gap": 0.6613095905067521,
+          "greedy_action_at_x0": 9,
+          "greedy_action_name": "$20 in Stock 10"
+        },
+        {
+          "episode": 10000,
+          "v_eval": 8.74615172251989,
+          "gap": 0.6613095905067521,
+          "greedy_action_at_x0": 9,
+          "greedy_action_name": "$20 in Stock 10"
+        },
+        {
+          "episode": 20000,
+          "v_eval": 8.970068966726984,
+          "gap": 0.4373923462996583,
+          "greedy_action_at_x0": 9,
+          "greedy_action_name": "$20 in Stock 10"
+        }
+      ]
+    },
+    "epsilon_005": {
+      "info": {
+        "id": "epsilon_005",
+        "label": "$\\epsilon$-greedy ($\\epsilon=0.05$)",
+        "mode": "epsilon_greedy",
+        "seed": 2608367,
+        "epsilon": 0.05,
+        "color": "tab:orange"
+      },
+      "checkpoints": [
+        {
+          "episode": 1,
+          "v_eval": 3.4147857705770877,
+          "gap": 5.992675542449555,
+          "greedy_action_at_x0": 0,
+          "greedy_action_name": "$20 in Stock 1"
+        },
+        {
+          "episode": 100,
+          "v_eval": 7.6827920412881126,
+          "gap": 1.72466927173853,
+          "greedy_action_at_x0": 9,
+          "greedy_action_name": "$20 in Stock 10"
+        },
+        {
+          "episode": 500,
+          "v_eval": 8.372495354526944,
+          "gap": 1.0349659584996989,
+          "greedy_action_at_x0": 8,
+          "greedy_action_name": "$20 in Stock 9"
+        },
+        {
+          "episode": 1000,
+          "v_eval": 8.299967745209702,
+          "gap": 1.10749356781694,
+          "greedy_action_at_x0": 4,
+          "greedy_action_name": "$20 in Stock 5"
+        },
+        {
+          "episode": 2500,
+          "v_eval": 8.578233937041947,
+          "gap": 0.8292273759846953,
+          "greedy_action_at_x0": 4,
+          "greedy_action_name": "$20 in Stock 5"
+        },
+        {
+          "episode": 5000,
+          "v_eval": 8.530701601195778,
+          "gap": 0.8767597118308643,
+          "greedy_action_at_x0": 3,
+          "greedy_action_name": "$20 in Stock 4"
+        },
+        {
+          "episode": 10000,
+          "v_eval": 8.78556664918548,
+          "gap": 0.6218946638411627,
+          "greedy_action_at_x0": 5,
+          "greedy_action_name": "$20 in Stock 6"
+        },
+        {
+          "episode": 20000,
+          "v_eval": 8.853894659821513,
+          "gap": 0.5535666532051291,
+          "greedy_action_at_x0": 6,
+          "greedy_action_name": "$20 in Stock 7"
+        }
+      ]
+    },
+    "epsilon_020": {
+      "info": {
+        "id": "epsilon_020",
+        "label": "$\\epsilon$-greedy ($\\epsilon=0.20$)",
+        "mode": "epsilon_greedy",
+        "seed": 6083672,
+        "epsilon": 0.2,
+        "color": "tab:green"
+      },
+      "checkpoints": [
+        {
+          "episode": 1,
+          "v_eval": 5.129400209438443,
+          "gap": 4.2780611035881995,
+          "greedy_action_at_x0": 3,
+          "greedy_action_name": "$20 in Stock 4"
+        },
+        {
+          "episode": 100,
+          "v_eval": 6.858019071123623,
+          "gap": 2.5494422419030194,
+          "greedy_action_at_x0": 4,
+          "greedy_action_name": "$20 in Stock 5"
+        },
+        {
+          "episode": 500,
+          "v_eval": 7.953130689028669,
+          "gap": 1.4543306239979739,
+          "greedy_action_at_x0": 6,
+          "greedy_action_name": "$20 in Stock 7"
+        },
+        {
+          "episode": 1000,
+          "v_eval": 7.851878690168899,
+          "gap": 1.5555826228577434,
+          "greedy_action_at_x0": 6,
+          "greedy_action_name": "$20 in Stock 7"
+        },
+        {
+          "episode": 2500,
+          "v_eval": 8.13160466125746,
+          "gap": 1.2758566517691818,
+          "greedy_action_at_x0": 6,
+          "greedy_action_name": "$20 in Stock 7"
+        },
+        {
+          "episode": 5000,
+          "v_eval": 8.339167553463124,
+          "gap": 1.0682937595635185,
+          "greedy_action_at_x0": 8,
+          "greedy_action_name": "$20 in Stock 9"
+        },
+        {
+          "episode": 10000,
+          "v_eval": 8.339167553463124,
+          "gap": 1.0682937595635185,
+          "greedy_action_at_x0": 8,
+          "greedy_action_name": "$20 in Stock 9"
+        },
+        {
+          "episode": 20000,
+          "v_eval": 8.339167553463124,
+          "gap": 1.0682937595635185,
+          "greedy_action_at_x0": 8,
+          "greedy_action_name": "$20 in Stock 9"
+        }
+      ]
+    }
+  },
+  "table2_results": [
+    {
+      "Policy": "Final Exploring Starts (Greedy)",
+      "Policy Type": "Deterministic Greedy",
+      "Greedy Action at x0": "$20 in Stock 10",
+      "Test Episodes": 10000,
+      "Lower Exit Fraction": "0.2915",
+      "Upper Exit Fraction": "0.7085",
+      "Mean Weeks to Exit": "66.43"
+    },
+    {
+      "Policy": "Final On-policy epsilon-greedy (eps=0.05)",
+      "Policy Type": "Stochastic (eps=0.05)",
+      "Greedy Action at x0": "$20 in Stock 7",
+      "Test Episodes": 10000,
+      "Lower Exit Fraction": "0.5610",
+      "Upper Exit Fraction": "0.4390",
+      "Mean Weeks to Exit": "69.37"
+    }
+  ],
+  "caption_lines": [
+    "Exploring Starts (greedy eval): first ep g(x0)='$20 in Stock 1', last ep g(x0)='$20 in Stock 10'",
+    "$\\epsilon$-greedy ($\\epsilon=0.05$): first ep g(x0)='$20 in Stock 1', last ep g(x0)='$20 in Stock 7'",
+    "$\\epsilon$-greedy ($\\epsilon=0.20$): first ep g(x0)='$20 in Stock 4', last ep g(x0)='$20 in Stock 9'"
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "task": "Task 2: Policy iteration",
+  "converged": true,
+  "accepted_policy_improvements": 2,
+  "policy_snapshots_recorded": 3,
+  "convergence_check_round": 3,
+  "initial_policy_action_index": 0,
+  "initial_policy_action_name": "$20 in Stock 1",
+  "gamma": 0.95,
+  "policy_evaluation_method": "Direct solution of (I - gamma * P_pi) v_pi = r_pi",
+  "policy_evaluation_residual_tolerance": 1e-10,
+  "policy_improvement_tie_tolerance": 1e-12,
+  "final_max_bellman_residual": 1.7763568394002505e-15,
+  "initial_wealth_x0": 26,
+  "final_value_at_x0": 9.407461313026642,
+  "final_action_at_x0": {
+    "index_zero_based": 9,
+    "name": "$20 in Stock 10",
+    "investment_vector_dollars": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      20.0
+    ],
+    "cost_dollars": 20.0
+  },
+  "final_policy_by_wealth": [
+    {
+      "wealth": 20.0,
+      "action_index_zero_based": 9,
+      "portfolio_name": "$20 in Stock 10",
+      "investment_vector_dollars": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        20.0
+      ],
+      "portfolio_cost_dollars": 20.0
+    },
+    {
+      "wealth": 22.0,
+      "action_index_zero_based": 9,
+      "portfolio_name": "$20 in Stock 10",
+      "investment_vector_dollars": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        20.0
+      ],
+      "portfolio_cost_dollars": 20.0
+    },
+    {
+      "wealth": 24.0,
+      "action_index_zero_based": 9,
+      "portfolio_name": "$20 in Stock 10",
+      "investment_vector_dollars": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        20.0
+      ],
+      "portfolio_cost_dollars": 20.0
+    },
+    {
+      "wealth": 26.0,
+      "action_index_zero_based": 9,
+      "portfolio_name": "$20 in Stock 10",
+      "investment_vector_dollars": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        20.0
+      ],
+      "portfolio_cost_dollars": 20.0
+    },
+    {
+      "wealth": 28.0,
+      "action_index_zero_based": 0,
+      "portfolio_name": "$20 in Stock 1",
+      "investment_vector_dollars": [
+        20.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "portfolio_cost_dollars": 20.0
+    },
+    {
+      "wealth": 30.0,
+      "action_index_zero_based": 0,
+      "portfolio_name": "$20 in Stock 1",
+      "investment_vector_dollars": [
+        20.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "portfolio_cost_dollars": 20.0
+    },
+    {
+      "wealth": 32.0,
+      "action_index_zero_based": 0,
+      "portfolio_name": "$20 in Stock 1",
+      "investment_vector_dollars": [
+        20.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "portfolio_cost_dollars": 20.0
+    }
+  ],
+  "table1_selected_rounds": [
+    0,
+    1,
+    2
+  ],
+  "table1_selected_wealths": [
+    20.0,
+    26.0,
+    32.0
+  ],
+  "task1_comparison": {
+    "task1_value_at_x0": 9.407461311542967,
+    "task2_value_at_x0": 9.407461313026642,
+    "absolute_difference": 1.4836754047564682e-09,
+    "signed_difference_task2_minus_task1": 1.4836754047564682e-09,
+    "agreement_tolerance": 1e-08,
+    "agree_within_tolerance": true,
+    "task1_summary_path": "results\\task1_value_iteration_summary.json"
+  },
+  "outputs": {
+    "figure": "figure2_policy_iteration.png",
+    "table1_csv": "table1_policy_choices.csv",
+    "history_csv": "task2_policy_iteration_history.csv",
+    "state_values_csv": "task2_policy_iteration_state_values.csv",
+    "summary_json": "task2_policy_iteration_summary.json"
+  }
+}

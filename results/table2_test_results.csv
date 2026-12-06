@@ -1,0 +1,3 @@
+Policy,Policy Type,Greedy Action at x0,Test Episodes,Lower Exit Fraction,Upper Exit Fraction,Mean Weeks to Exit
+Final Exploring Starts (Greedy),Deterministic Greedy,$20 in Stock 10,10000,0.2915,0.7085,66.43
+Final On-policy epsilon-greedy (eps=0.05),Stochastic (eps=0.05),$20 in Stock 7,10000,0.5610,0.4390,69.37
