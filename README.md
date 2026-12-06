@@ -1,7 +1,6 @@
 # ReinforcementLearning
 Reinforcement learning assignment on Dec 6th, 2026
 
-
 This repository includes the three methods required for this assignment:
 1. Task 1: Value iteration.
 2. Task 2: Policy iteration.
@@ -10,241 +9,163 @@ This repository includes the three methods required for this assignment:
 The same market, wealth grid, portfolio menu, utility parameter, and discount factor are used across all three tasks. Tasks 1 and 2 use the known market distribution. Task 3 trains with sampled returns and evaluates frozen policies using the known market distribution.
 
 
-# Contents
-| File | Purpose |
-|---|---|
-| `README.md` | Project description, dependencies, setup, commands, and reproducibility settings. |
-| `configuration.py` | Shared market, wealth-grid, portfolio-menu, utility, and discount settings. |
-| `common.py` | Shared market enumeration, wealth projection, rewards, policy evaluation, and episode simulation. |
-| `Function_Configurations.py` | Numerical tolerances, policies, seeds, checkpoints, and episode budgets. |
-| `Value_Iteration.py` | Task 1 implementation; generates Figure 1. |
-| `Policy_Iteration.py` | Task 2 implementation; generates Figure 2 and Table 1 data. |
-| `Monte_Carlo_Method.py` | Task 3 implementation; generates Figure 3 and Table 2 data. |
-| `pilot_episode.py` | Pilot experiment for checking episode lengths. |
-| `results/` | Generated figures, tables, and JSON/CSV summaries. |
+## Market and wealth-grid configuration
+There are 10 stocks, each with an initial price of \$100. Every week, each stock independently returns either \(+10\%\) or \(-5\%\). The probability of an up move for Stock \(i\) is \(0.25+0.05(i-1)\).
 
-# Binomial Market
+| Setting | Value |
+|---|---:|
+| Number of stocks, \(d\) | 10 |
+| Weekly up return | \(+10\%\) |
+| Weekly down return | \(-5\%\) |
+| Up probabilities, Stocks 1–10 | 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70 |
+| Lower and upper exit limits, \(L,H\) | 20, 34 |
+| Initial wealth, \(x_0\) | 26 |
+| Continuing wealth grid, \(G\) | \(\{20,22,24,26,28,30,32\}\) |
+| Risk parameter, \(\alpha\) | 0.03 |
+| Discount factor, \(\gamma\) | 0.95 |
 
-The market has 10 stocks. Weekly returns are independent across stocks and weeks. For stock \(i\), the return is \(+10\%\) with probability \(p_i\) and \(-5\%\) with probability \(1-p_i\).
+Stock outcomes are independent across stocks and weeks, giving \(2^{10}=1{,}024\) possible joint market outcomes per week.
+The portfolio menu has 10 actions. Each action invests \$20 in one stock; any remaining cash earns zero return. All 10 actions are feasible at every continuing wealth state, giving 70 feasible state-action pairs.
 
-The corresponding up-probabilities are
+The one-period reward is based on unprojected post-trade wealth \(Y\), using
 \[
-(0.25, 0.30, 0.35, 0.40, 0.45,
- 0.50, 0.55, 0.60, 0.65, 0.70).
+U_\alpha(Y)=1-\exp(-\alpha Y).
 \]
-All initial stock prices are \$100. The portfolio menu specifies dollar amounts invested, so initial prices do not enter the dollar-wealth transition calculation.
-There are \(2^{10}=1{,}024\) possible weekly joint market outcomes.
+For a continuing state, wealth is projected downward onto the grid before the next decision. Episodes end when wealth exits through the Low or High boundary, and the exit-trade reward is included.
 
+The High boundary is reachable with positive probability: starting from \(x_0=26\), investing in Stock 10 for four consecutive up weeks increases wealth by \$2 each week and reaches \(H=34\). This sequence has probability \(0.70^4=0.2401\).
 
-# Wealth Grid
-The configured wealth parameters are:
-- Lower exit threshold: \(L=20\)
-- Initial wealth: \(x_0=26\)
-- Upper exit threshold: \(H=34\)
-- Wealth grid:
-  \[
-  G=\{20,22,24,26,28,30,32\}
-  \]
-There are 7 non-terminal grid states. The state space also contains the absorbing terminal states `Low` and `High`.
+The portfolio menu includes a risk-return trade-off. For example, investing \$20 in Stock 4 gives an expected weekly dollar gain of \$0.20 with variance 2.16; investing in Stock 2 gives an expected gain of \(-\$0.10\) with variance 1.89.
 
-# Portfolio settings
-The menu contains 10 portfolios. Each portfolio invests \$20 in exactly one stock. Remaining cash earns zero interest.
-Every portfolio costs \$20 and is feasible at every wealth-grid state, including \(L=20\). Therefore there are 70 feasible state-action pairs.
-
-# Reward
-For current wealth \(x\), action \(a\), and weekly return vector \(Z\),
-\[
-Y=x+a\cdot Z.
-\]
-The reward uses the unprojected wealth:
-\[
-U_\alpha(Y)=1-\exp(-\alpha Y),\qquad \alpha=0.03.
-\]
-The next state uses the projected wealth: values below \(L\) go to `Low`; values at least \(H\) go to `High`; otherwise, wealth is rounded down to the largest grid point not exceeding \(Y\). If trading continues, the projected grid point is the entire next-period budget; no residual is carried forward. The reward from the final trade before exit is included.
-Suppose the weekly discount factor is \(\gamma=0.95\).
-
-# Risk-return trade-off
-The portfolio menu includes the following pair, both feasible at \(x_0\):
-- Portfolio A: \$20 in Stock 4, with \(p_4=0.40\)
-- Portfolio B: \$20 in Stock 2, with \(p_2=0.30\)
-
-| Portfolio | Expected weekly dollar gain | Variance of weekly dollar gain |
-|---|---:|---:|
-| A: \$20 in Stock 4 | \$0.20 | 2.16 |
-| B: \$20 in Stock 2 | -\$0.10 | 1.89 |
-
-Portfolio A has both higher expected gain and higher variance than Portfolio B.
-`High` is reachable from \(x_0\): investing \$20 in Stock 10 and observing four consecutive up weeks increases wealth by \$2 per week, from \$26 to \$34. This event has probability \(0.70^4=0.2401>0\).
-
-# Dependencies
-- Python 3.10 or newer
-- NumPy 1.24 or newer
-- Matplotlib 3.7 or newer
-The code otherwise uses the Python standard library. If the submitted scripts import additional third-party packages, add them to this list and to the installation command below.
-
-# Setup
-Clone the repository and change to its root directory:
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd <YOUR_REPOSITORY_DIRECTORY>
+## Repository contents
+```text
+.
+├── configuration.py
+├── Function_Configurations.py
+├── common.py
+├── Value_Iteration.py
+├── Policy_Iteration.py
+├── Monte_Carlo_Method.py
+├── pilot_episode.py
+└── results/
 ```
 
-Replace the URL and directory name above with the actual repository
-details.
+- `configuration.py` defines the market and wealth-grid configuration.
+- `Function_Configurations.py` defines experiment settings, including seeds and training budgets.
+- `common.py` contains functions shared by the task scripts.
+- `Value_Iteration.py`, `Policy_Iteration.py`, and `Monte_Carlo_Method.py` implement the three assignment tasks.
+- `pilot_episode.py` runs an optional episode-length diagnostic.
+- `results/` contains generated figures, tables, CSV histories, and JSON summaries.
 
-Create and activate a virtual environment.
-
-Windows PowerShell:
-
-```powershell
+## Requirements and setup
+Python 3.10 or later is recommended. The project uses NumPy and Matplotlib.
+From the repository root, create and activate a virtual environment:
+```bash
 python -m venv .venv
-.venv\Scripts\Activate.ps1
 ```
-
-macOS/Linux:
-
+On macOS or Linux:
 ```bash
-python3 -m venv .venv
 source .venv/bin/activate
 ```
-
+On Windows PowerShell:
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 Install the dependencies:
-
 ```bash
 python -m pip install --upgrade pip
-python -m pip install "numpy>=1.24" "matplotlib>=3.7"
+python -m pip install numpy matplotlib
 ```
 
-Check the configuration and shared functions:
-
+## Running the experiments
+From the repository root, run the configuration checks and task scripts in this order:
 ```bash
 python configuration.py
-python Function_configurations.py
+python Function_Configurations.py
 python common.py
-```
+python Value_Iteration.py --output-dir results
+python Policy_Iteration.py --output-dir results
+python Monte_Carlo_Method.py
 
-# Task 1: Value iteration
-Task 1 computes the optimal state values by value iteration. It starts with \(v_0(x)=0\), uses exact enumeration of all 1,024 weekly outcomes, and updates all wealth states synchronously. The terminal states have zero continuation value. Iteration stops when \[\max_{x\in G}|v_{k+1}(x)-v_k(x)|\leq 10^{-10}.\]
-Run:
+The optional pilot diagnostic is:
+
 ```bash
-python task1_value_iteration.py --output-dir results
+python pilot_episode.py --episodes 1000 --output-dir results
 ```
 
-Outputs:
+The main output files are:
+| Task | Generated outputs |
+|---|---|
+| Task 1 | `results/figure1_value_iteration.png`, `results/task1_value_iteration_history.csv`, `results/task1_value_iteration_summary.json` |
+| Task 2 | `results/figure2_policy_iteration.png`, `results/table1_policy_choices.csv`, `results/task2_policy_iteration_history.csv`, `results/task2_policy_iteration_state_values.csv`, `results/task2_policy_iteration_summary.json` |
+| Task 3 | `results/figure3_mc_gap.png`, `results/table2_test_results.csv`, `results/task3_mc_summary.json` |
 
-- `results/figure1_value_iteration.png` — Figure 1.
-- `results/task1_value_iteration_history.csv` — sweep history.
-- `results/task1_value_iteration_summary.json` — final value and greedy
-  action at \(x_0\).
 
-# Task 2: Policy iteration
-Task 2 starts with portfolio index 0, which invests \$20 in Stock 1, at every wealth state. It alternates exact policy evaluation and greedy policy improvement. Policy evaluation solves
+
+## Methods and settings
+### Task 1 — Value Iteration
+Value Iteration is initialized with \(v_0=0\) and stops when the maximum change between successive sweeps is at most \(10^{-10}\).
+
+### Task 2 — Policy Iteration
+The initial policy invests \$20 in Stock 1 at every continuing wealth state. Policy evaluation uses a direct solution of
 \[
 (I-\gamma P_\pi)v_\pi=r_\pi
 \]
+with a residual tolerance of \(10^{-10}\). During policy improvement, a tie within \(10^{-12}\) retains the incumbent action.
 
-using the known market distribution. When the current action is tied for the best action, policy improvement keeps the current action. The method stops when the policy no longer changes.
-
-Run after Task 1:
-
-```bash
-python task2_policy_iteration.py --output-dir results
-```
-
-Outputs:
-- `results/figure2_policy_iteration.png` — Figure 2.
-- `results/table1_policy_choices.csv` — data for Table 1.
-- `results/task2_policy_iteration_history.csv` — policy-round history.
-- `results/task2_policy_iteration_state_values.csv` — state values at
-  recorded policy rounds.
-- `results/task2_policy_iteration_summary.json` — final policy, value,
-  and comparison with Task 1 if its summary is present.
-For the latest run, Task 2 reported \(v^*(x_0)=9.4074613130\). Check that Task 1 agrees with this value to the stated numerical accuracy.
-
-# Task 3: First-visit Monte Carlo control
-Task 3 trains three independent runs:
-1. Exploring Starts, evaluated using its greedy policy.
-2. On-policy epsilon-greedy with \(\epsilon=0.05\), evaluated with
-   exploration retained.
-3. On-policy epsilon-greedy with \(\epsilon=0.20\), evaluated with
-   exploration retained.
-
-Each run starts with all action values equal to zero and uses a fixed greedy tie rule. After each episode, each state-action pair is updated using the discounted return from its first visit in that episode. Visited states are improved greedily; unvisited states keep their previous policy.
-Exploring Starts samples uniformly from all 70 feasible state-action pairs, so every feasible pair has positive starting probability. The two epsilon-greedy runs start from \(x_0\).
-Each run trains for 20,000 episodes. Frozen policies are evaluated at episodes
-
+### Task 3 — First-visit Monte Carlo Control
+All runs initialize \(\hat q(s,a)=0\). The on-policy runs start at \(x_0=26\), using fixed exploration rates \(\varepsilon=0.05\) and \(\varepsilon=0.20\). The initial greedy action is Stock 1 under the first-action tie rule.
+Exploring Starts samples uniformly from the 70 feasible state-action pairs. Each run uses 20,000 training episodes, with checkpoints at:
 ```text
 1, 100, 500, 1,000, 2,500, 5,000, 10,000, 20,000
 ```
 
-Figure 3 evaluation uses the known market distribution. Table 2 uses 10,000 fresh test episodes per policy: the final Exploring Startsgreedy policy and the final \(\epsilon=0.05\) policy. Exploration is retained when testing the epsilon-greedy policy.
-Training seeds used for the latest reported run:
-| Run | Seed |
+The training seeds are:
+| Run | Training seed |
 |---|---:|
 | Exploring Starts | 8367260 |
-| \(\epsilon=0.05\) | 2608367 |
-| \(\epsilon=0.20\) | 6083672 |
+| On-policy, \(\varepsilon=0.05\) | 2608367 |
+| On-policy, \(\varepsilon=0.20\) | 6083672 |
 
-The exact pilot and Table 2 test seeds are stored in
-`experiment_config.py`. Keep these values unchanged when reproducing the
-corresponding results.
+For the Monte Carlo gap plot, Exploring Starts is evaluated using its greedy policy. Each on-policy run is evaluated using its actual \(\varepsilon\)-greedy policy, with exploration retained. Table 2 uses 10,000 fresh test episodes per policy. The committed test-seed settings in `Function_Configurations.py` should be used when reproducing the results.
 
-Run Task 3 after Task 2 because Task 3 uses the Task 2 value as its
-benchmark:
+## Reported results
+### Tasks 1 and 2
+| Method | Value at \(x_0=26\) | Greedy portfolio at \(x_0\) |
+|---|---:|---|
+| Value Iteration | 9.4074613115 | \$20 in Stock 10 |
+| Policy Iteration | 9.4074613130 | \$20 in Stock 10 |
+The final values differ by approximately \(1.484\times10^{-9}\) and agree to eight decimal places. Policy Iteration makes two policy improvements. In Table 1, the final choices are Stock 10 at \(x=20\) and \(x=26\), and Stock 1 at \(x=32\).
 
-```bash
-python task3_first_visit_mc.py
-```
+### Task 3 checkpoint gaps
+Gaps are measured relative to the Task 2 benchmark \(v^*(26)=9.4074613130\).
+| Run | Gap at episode 1 | Gap at episode 20,000 | Greedy portfolio at \(x_0\), first to last checkpoint |
+|---|---:|---:|---|
+| Exploring Starts | 5.801224 | 0.4373923 | Stock 1 to Stock 10 |
+| \(\varepsilon=0.05\) | 5.992676 | 0.5535667 | Stock 1 to Stock 7 |
+| \(\varepsilon=0.20\) | 4.278061 | 1.068294 | Stock 4 to Stock 9 |
 
-If the script supports an output-directory option, the equivalent
-command may be:
+The gaps generally decrease as training progresses, though not monotonically. The higher-\(\varepsilon\) run explores more, but its evaluated policy also retains more random actions; it has the largest final gap.
 
-```bash
-python task3_first_visit_mc.py --output-dir results
-```
-
-Use the command accepted by the submitted script. Run
-`python task3_first_visit_mc.py --help` if necessary.
-
-Outputs:
-
-- `results/figure3_mc_gap.png` — Figure 3.
-- `results/table2_test_results.csv` — Table 2 data.
-- `results/task3_mc_summary.json` — detailed training, evaluation, and
-  test results.
-
-## Episode-length pilot
-
-The pilot checks episode lengths under fixed-action policies. It is a
-diagnostic experiment, not MC training. Run it with the final market and
-wealth-grid configuration:
-
-```bash
-python pilot_episode_lengths.py --episodes 1000 --output-dir results
-```
-
-Outputs:
-
-- `results/pilot_episode_lengths.csv`
-- `results/pilot_episode_length_summary.json`
-
-The episode safety limit is an error guard, not an artificial episode
-horizon. If an episode reaches that limit without exiting, the program
-raises an error rather than treating the episode as terminated.
+### Table 2 exit outcomes
+| Final policy | Greedy portfolio at \(x_0\) | Low exit fraction | High exit fraction | Mean weeks to exit |
+|---|---|---:|---:|---:|
+| Exploring Starts, greedy policy | Stock 10 | 0.2915 | 0.7085 | 66.43 |
+| On-policy, \(\varepsilon=0.05\), exploration retained | Stock 7 | 0.5610 | 0.4390 | 69.37 |
+Stock 10 has an up probability of 0.70, compared with 0.55 for Stock 7. This is consistent with the higher High-exit fraction for the Exploring-Starts policy. The on-policy outcomes also reflect its retained exploration and actions at other wealth states.
 
 # Reproducing all results
 Run these commands from the repository root and in this order:
-
 ```bash
-python assignment1_config.py
-python experiment_config.py
+python configuration.py
+python Function_Configurations.py
 python common.py
 
-python pilot_episode_lengths.py --episodes 1000 --output-dir results
+python pilot_episode.py --episodes 1000 --output-dir results
 
-python task1_value_iteration.py --output-dir results
-python task2_policy_iteration.py --output-dir results
-python task3_first_visit_mc.py
+python Value_Iteration.py --output-dir results
+python Policy_Iteration.py --output-dir results
+python Monte_Carlo_Method.py
 ```
 
 
