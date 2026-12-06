@@ -146,7 +146,7 @@ Gaps are measured relative to the Task 2 benchmark $v^*(26)=9.4074613130$.
 | $\varepsilon=0.05$ | 5.992676 | 0.5535667 | Stock 1 to Stock 7 |
 | $\varepsilon=0.20$ | 4.278061 | 1.068294 | Stock 4 to Stock 9 |
 
-The gaps generally decrease as training progresses, though not monotonically. The higher-$\varepsilon$ run explores more, but its evaluated policy also retains more random actions; it has the largest final gap.
+The gaps generally decrease as training progresses, though not monotonically. The higher- $\varepsilon$ run explores more, but its evaluated policy also retains more random actions; it has the largest final gap.
 
 ### Table 2 exit outcomes
 | Final policy | Greedy portfolio at $x_0$ | Low exit fraction | High exit fraction | Mean weeks to exit |
