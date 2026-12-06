@@ -87,6 +87,7 @@ python Monte_Carlo_Method.py
 # Optional pilot diagnostic
 python pilot_episode.py --episodes 1000 --output-dir results
 
+
 The main output files are:
 | Task | Generated outputs |
 |---|---|
@@ -139,8 +140,8 @@ Gaps are measured relative to the Task 2 benchmark \(v^*(26)=9.4074613130\).
 | Run | Gap at episode 1 | Gap at episode 20,000 | Greedy portfolio at \(x_0\), first to last checkpoint |
 |---|---:|---:|---|
 | Exploring Starts | 5.801224 | 0.4373923 | Stock 1 to Stock 10 |
-| \(\varepsilon=0.05\) | 5.992676 | 0.5535667 | Stock 1 to Stock 7 |
-| \(\varepsilon=0.20\) | 4.278061 | 1.068294 | Stock 4 to Stock 9 |
+| $\varepsilon=0.05$ | 5.992676 | 0.5535667 | Stock 1 to Stock 7 |
+| $\varepsilon=0.20$ | 4.278061 | 1.068294 | Stock 4 to Stock 9 |
 
 The gaps generally decrease as training progresses, though not monotonically. The higher-\(\varepsilon\) run explores more, but its evaluated policy also retains more random actions; it has the largest final gap.
 
