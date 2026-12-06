@@ -12,11 +12,11 @@ The same market, wealth grid, portfolio menu, utility parameter, and discount fa
 ## Market and wealth-grid configuration
 There are 10 stocks, each with an initial price of \$100. Every week, each stock independently returns either \(+10\%\) or \(-5\%\). The probability of an up move for Stock \(i\) is \(0.25+0.05(i-1)\).
 
-| Setting | Value |
-|---|---:|
+| Parameter | Value |
+|---|---|
 | Number of stocks, \(d\) | 10 |
-| Weekly up return | \(+10\%\) |
-| Weekly down return | \(-5\%\) |
+| Weekly up return | +10% |
+| Weekly down return | -5% |
 | Up probabilities, Stocks 1–10 | 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70 |
 | Lower and upper exit limits, \(L,H\) | 20, 34 |
 | Initial wealth, \(x_0\) | 26 |
@@ -26,15 +26,12 @@ There are 10 stocks, each with an initial price of \$100. Every week, each stock
 
 Stock outcomes are independent across stocks and weeks, giving \(2^{10}=1{,}024\) possible joint market outcomes per week.
 The portfolio menu has 10 actions. Each action invests \$20 in one stock; any remaining cash earns zero return. All 10 actions are feasible at every continuing wealth state, giving 70 feasible state-action pairs.
-
 The one-period reward is based on unprojected post-trade wealth \(Y\), using
 \[
 U_\alpha(Y)=1-\exp(-\alpha Y).
 \]
 For a continuing state, wealth is projected downward onto the grid before the next decision. Episodes end when wealth exits through the Low or High boundary, and the exit-trade reward is included.
-
 The High boundary is reachable with positive probability: starting from \(x_0=26\), investing in Stock 10 for four consecutive up weeks increases wealth by \$2 each week and reaches \(H=34\). This sequence has probability \(0.70^4=0.2401\).
-
 The portfolio menu includes a risk-return trade-off. For example, investing \$20 in Stock 4 gives an expected weekly dollar gain of \$0.20 with variance 2.16; investing in Stock 2 gives an expected gain of \(-\$0.10\) with variance 1.89.
 
 ## Repository contents
@@ -87,11 +84,8 @@ python Value_Iteration.py --output-dir results
 python Policy_Iteration.py --output-dir results
 python Monte_Carlo_Method.py
 
-The optional pilot diagnostic is:
-
-```bash
+# Optional pilot diagnostic
 python pilot_episode.py --episodes 1000 --output-dir results
-```
 
 The main output files are:
 | Task | Generated outputs |
@@ -108,13 +102,16 @@ Value Iteration is initialized with \(v_0=0\) and stops when the maximum change 
 
 ### Task 2 — Policy Iteration
 The initial policy invests \$20 in Stock 1 at every continuing wealth state. Policy evaluation uses a direct solution of
+
 \[
 (I-\gamma P_\pi)v_\pi=r_\pi
 \]
+
 with a residual tolerance of \(10^{-10}\). During policy improvement, a tie within \(10^{-12}\) retains the incumbent action.
 
 ### Task 3 — First-visit Monte Carlo Control
 All runs initialize \(\hat q(s,a)=0\). The on-policy runs start at \(x_0=26\), using fixed exploration rates \(\varepsilon=0.05\) and \(\varepsilon=0.20\). The initial greedy action is Stock 1 under the first-action tie rule.
+
 Exploring Starts samples uniformly from the 70 feasible state-action pairs. Each run uses 20,000 training episodes, with checkpoints at:
 ```text
 1, 100, 500, 1,000, 2,500, 5,000, 10,000, 20,000
